@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mahesh Ahirwar | Machine Learning Projects</title>
+<meta name="description" content="Machine learning practice projects by Mahesh Ahirwar, a data analyst. Each project links to its Jupyter notebook, dataset and results.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F4F6F9;
+    --panel: #FFFFFF;
+    --ink: #0F1B2D;
+    --muted: #556075;
+    --line: #D3DAE4;
+    --grid: rgba(15, 27, 45, 0.05);
+    --regression: #0F766E;
+    --classification: #6D3FD1;
+    --clustering: #B45309;
+    --other: #334155;
+    --focus: #1D4ED8;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background-color: var(--paper);
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 28px 28px;
+    color: var(--ink);
+    font-family: "Source Sans 3", "Segoe UI", system-ui, -apple-system, sans-serif;
+    font-size: 18px;
+    line-height: 1.55;
+  }
+  main { max-width: 1000px; margin: 0 auto; padding: 64px 24px 48px; }
+  a { color: var(--ink); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  a:hover { text-decoration-color: var(--regression); }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 2px; }
+
+  h1 {
+    font-family: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+    font-weight: 800;
+    font-size: clamp(46px, 9vw, 92px);
+    line-height: 0.98;
+    letter-spacing: -0.03em;
+    margin: 0 0 18px;
+  }
+  .role {
+    font-family: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+    font-weight: 600;
+    font-size: clamp(22px, 3.4vw, 30px);
+    line-height: 1.2;
+    margin: 0 0 14px;
+  }
+  .intro { max-width: 62ch; color: var(--muted); margin: 0 0 22px; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 0 0 56px; padding: 0; list-style: none; font-weight: 600; }
+
+  h2 {
+    font-family: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+    font-weight: 800;
+    font-size: 32px;
+    letter-spacing: -0.02em;
+    margin: 0 0 6px;
+  }
+  .section-note { color: var(--muted); margin: 0 0 18px; max-width: 62ch; }
+
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
+  .filters button {
+    font: inherit; font-size: 16px; font-weight: 600;
+    background: var(--panel); color: var(--ink);
+    border: 1.5px solid var(--line); border-radius: 999px;
+    padding: 5px 16px; cursor: pointer;
+  }
+  .filters button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+  .projects { list-style: none; margin: 0 0 64px; padding: 0; display: grid; gap: 14px; }
+  .project {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-left: 6px solid var(--accent, var(--other));
+    border-radius: 4px;
+    padding: 22px 24px;
+    display: grid;
+    grid-template-columns: 210px 1fr 200px;
+    gap: 8px 28px;
+  }
+  .project h3 { font-family: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif; font-size: 24px; line-height: 1.15; margin: 0 0 4px; letter-spacing: -0.01em; }
+  .type { font-weight: 600; font-size: 16px; color: var(--accent, var(--other)); margin: 0; }
+  .problem { font-weight: 600; margin: 0 0 8px; }
+  .meta { margin: 0; font-size: 16px; color: var(--muted); }
+  .meta div { display: flex; gap: 8px; }
+  .meta dt { font-weight: 600; color: var(--ink); min-width: 70px; }
+  .meta dd { margin: 0; }
+  .result-value { font-family: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif; font-weight: 800; font-size: 40px; line-height: 1; letter-spacing: -0.02em; margin: 0; }
+  .result-label { font-size: 15px; color: var(--muted); margin: 2px 0 10px; }
+  .project-links { display: flex; flex-direction: column; gap: 2px; font-weight: 600; font-size: 16px; }
+
+  .empty { background: var(--panel); border: 1px dashed var(--line); border-radius: 4px; padding: 22px 24px; color: var(--muted); margin: 0 0 64px; }
+
+  .next { list-style: none; margin: 0 0 64px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0 28px; }
+  .next li { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .next .t { color: var(--muted); font-size: 16px; }
+
+  footer { color: var(--muted); font-size: 16px; border-top: 1px solid var(--line); padding-top: 18px; }
+
+  @media (max-width: 760px) {
+    main { padding-top: 40px; }
+    .project { grid-template-columns: 1fr; }
+    .result { padding-top: 6px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Mahesh Ahirwar</h1>
+    <p class="role">Data analyst learning machine learning in public.</p>
+    <p class="intro">I work with SQL, Python, Excel, Tableau and Power BI. This page collects my machine learning practice projects. Each one links to its notebook, so you can read the code and check the results.</p>
+    <ul class="links" id="profile-links"></ul>
+  </header>
+
+  <section aria-labelledby="projects-title">
+    <h2 id="projects-title">Projects</h2>
+    <p class="section-note">Practice projects on public datasets. Open a notebook to see the data, the model and the evaluation.</p>
+    <div class="filters" id="filters" role="group" aria-label="Filter projects by type"></div>
+    <ul class="projects" id="projects"></ul>
+  </section>
+
+  <section aria-labelledby="next-title">
+    <h2 id="next-title">Next up</h2>
+    <p class="section-note">Algorithms I am working on next.</p>
+    <ul class="next" id="next"></ul>
+  </section>
+
+  <footer>Practice projects built while learning. All datasets are public.</footer>
+</main>
+
+<script>
+/* ============================================================
+   EDIT THIS PART ONLY
+   1. Put your own GitHub and LinkedIn links in PROFILE.
+      Links that still contain YOUR- stay hidden.
+   2. For each model you finished, fill in dataset, tools, problem,
+      result and the notebook link. A project with a notebook or code
+      link moves into "Projects". The rest stay under "Next up".
+   3. Use full GitHub links for notebook and code, for example:
+      https://github.com/YOUR-USERNAME/ml-projects/blob/main/notebooks/01-linear-regression.ipynb
+      (GitHub shows .ipynb files nicely. A relative link would download the file.)
+   Type must be one of: Regression, Classification, Clustering
+   ============================================================ */
+const PROFILE = {
+  github: "https://github.com/YOUR-USERNAME",
+  linkedin: "https://www.linkedin.com/in/YOUR-PROFILE",
+  email: "mahesh.ahirwar1208@gmail.com"
+};
+
+const PROJECTS = [
+  { name: "Linear Regression",   type: "Regression",     problem: "", dataset: "", tools: "", result: { value: "", label: "" }, notebook: "", code: "" },
+  { name: "Logistic Regression", type: "Classification", problem: "", dataset: "", tools: "", result: { value: "", label: "" }, notebook: "", code: "" },
+  { name: "Decision Tree",       type: "Classification", problem: "", dataset: "", tools: "", result: { value: "", label: "" }, notebook: "", code: "" },
+  { name: "Random Forest",       type: "Classification", problem: "", dataset: "", tools: "", result: { value: "", label: "" }, notebook: "", code: "" },
+  { name: "KNN",                 type: "Classification", problem: "", dataset: "", tools: "", result: { value: "", label: "" }, notebook: "", code: "" },
+  { name: "K-Means",             type: "Clustering",     problem: "", dataset: "", tools: "", result: { value: "", label: "" }, notebook: "", code: "" }
+];
+
+/* Example of a finished entry (copy the shape, use your own real values):
+  { name: "Logistic Regression", type: "Classification",
+    problem: "Predict whether a customer will leave",
+    dataset: "Name of your dataset and where it is from",
+    tools: "Python, pandas, scikit-learn",
+    result: { value: "0.85", label: "Accuracy on test data" },
+    notebook: "https://github.com/YOUR-USERNAME/ml-projects/blob/main/notebooks/02-logistic-regression.ipynb",
+    code: "https://github.com/YOUR-USERNAME/ml-projects/tree/main/projects/logistic-regression" }
+*/
+
+/* ---------------- Page code (no need to edit) ---------------- */
+const ACCENT = { Regression: "var(--regression)", Classification: "var(--classification)", Clustering: "var(--clustering)" };
+
+function el(tag, props, children) {
+  const node = document.createElement(tag);
+  Object.entries(props || {}).forEach(([k, v]) => {
+    if (k === "text") node.textContent = v;
+    else if (k === "class") node.className = v;
+    else node.setAttribute(k, v);
+  });
+  (children || []).forEach(c => c && node.appendChild(c));
+  return node;
+}
+const isReal = url => url && !url.includes("YOUR-");
+
+/* Profile links */
+const linkList = document.getElementById("profile-links");
+if (isReal(PROFILE.github)) linkList.appendChild(el("li", {}, [el("a", { href: PROFILE.github, text: "GitHub" })]));
+if (isReal(PROFILE.linkedin)) linkList.appendChild(el("li", {}, [el("a", { href: PROFILE.linkedin, text: "LinkedIn" })]));
+if (PROFILE.email) linkList.appendChild(el("li", {}, [el("a", { href: "mailto:" + PROFILE.email, text: "Email" })]));
+
+/* Split into finished and upcoming */
+const done = PROJECTS.filter(p => isReal(p.notebook) || isReal(p.code));
+const upcoming = PROJECTS.filter(p => !(isReal(p.notebook) || isReal(p.code)));
+
+/* Projects list with filter */
+const listEl = document.getElementById("projects");
+const filtersEl = document.getElementById("filters");
+let activeType = "All";
+
+function row(p) {
+  const left = el("div", {}, [
+    el("h3", { text: p.name }),
+    el("p", { class: "type", text: p.type })
+  ]);
+  const meta = el("dl", { class: "meta" }, []);
+  [["Dataset", p.dataset], ["Tools", p.tools]].forEach(([k, v]) => {
+    if (v) meta.appendChild(el("div", {}, [el("dt", { text: k }), el("dd", { text: v })]));
+  });
+  const mid = el("div", {}, [p.problem ? el("p", { class: "problem", text: p.problem }) : null, meta]);
+  const right = el("div", { class: "result" }, []);
+  if (p.result && p.result.value) {
+    right.appendChild(el("p", { class: "result-value", text: p.result.value }));
+    right.appendChild(el("p", { class: "result-label", text: p.result.label }));
+  }
+  const links = el("div", { class: "project-links" }, []);
+  if (isReal(p.notebook)) links.appendChild(el("a", { href: p.notebook, text: "Open notebook" }));
+  if (isReal(p.code)) links.appendChild(el("a", { href: p.code, text: "View code" }));
+  right.appendChild(links);
+  const li = el("li", { class: "project", style: "--accent:" + (ACCENT[p.type] || "var(--other)") }, [left, mid, right]);
+  return li;
+}
+
+function renderProjects() {
+  listEl.innerHTML = "";
+  const shown = done.filter(p => activeType === "All" || p.type === activeType);
+  if (!done.length) {
+    const empty = el("p", { class: "empty", text: "The first project is being added. Check back soon." });
+    listEl.replaceWith(empty);
+    return;
+  }
+  shown.forEach(p => listEl.appendChild(row(p)));
+}
+
+function renderFilters() {
+  const types = ["All", ...new Set(done.map(p => p.type))];
+  if (types.length <= 2) return;
+  types.forEach(t => {
+    const b = el("button", { type: "button", "aria-pressed": String(t === activeType), text: t });
+    b.addEventListener("click", () => {
+      activeType = t;
+      filtersEl.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x.textContent === t)));
+      renderProjects();
+    });
+    filtersEl.appendChild(b);
+  });
+}
+
+/* Next up */
+const nextEl = document.getElementById("next");
+upcoming.forEach(p => nextEl.appendChild(el("li", {}, [el("span", { text: p.name }), el("span", { class: "t", text: p.type })])));
+if (!upcoming.length) document.getElementById("next-title").closest("section").remove();
+
+renderFilters();
+renderProjects();
+</script>
+</body>
+</html>
